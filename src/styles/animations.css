@@ -1,0 +1,48 @@
+/* 모든 동작은 --beat(한 박자)에 맞춘다. transform만 움직여 GPU로 처리한다. */
+.cat { transform-origin: 50% 94%; }
+.tail, .arm, .head, .eyes { transform-box: view-box; }
+.tail { transform-origin: 196px 296px; animation: wag var(--beat) ease-in-out infinite alternate; }
+.arm-left { transform-origin: 104px 226px; animation: wave var(--beat) ease-in-out infinite alternate; }
+.arm-right { transform-origin: 196px 226px; animation: wave var(--beat) ease-in-out infinite alternate-reverse; }
+.head { transform-origin: 150px 186px; animation: nod var(--beat) ease-in-out infinite alternate; }
+.eyes { transform-origin: 150px 114px; animation: blink calc(var(--beat) * 7) infinite; }
+
+.dance-sway { animation: sway calc(var(--beat) * 2) ease-in-out infinite; }
+.dance-jump { animation: jump calc(var(--beat) * 1.5) ease-in-out infinite; }
+.dance-spin { transform-origin: 50% 55%; animation: spin calc(var(--beat) * 4) ease-in-out infinite; }
+.dance-mix { animation: mix calc(var(--beat) * 8) ease-in-out infinite; }
+
+.stage[data-playing='false'] * { animation-play-state: paused; }
+
+@keyframes wag { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes wave { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes nod { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+@keyframes sway {
+  0%, 100% { transform: translateX(-9%) rotate(-9deg); }
+  50% { transform: translateX(9%) rotate(9deg); }
+}
+@keyframes jump {
+  0%, 100% { transform: scale(1.08, 0.9); }
+  50% { transform: translateY(-13%) scale(0.96, 1.05); }
+}
+@keyframes spin {
+  0%, 10% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(180deg) scale(0.8); }
+  90%, 100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes mix {
+  0%, 100% { transform: rotate(0); }
+  8% { transform: translateX(-9%) rotate(-9deg); }
+  20% { transform: translateX(9%) rotate(9deg); }
+  32% { transform: translateX(-9%) rotate(-9deg); }
+  40% { transform: scale(1.08, 0.9); }
+  48% { transform: translateY(-13%) scale(0.96, 1.05); }
+  56% { transform: scale(1.08, 0.9); }
+  62% { transform: scale(1); }
+  /* 바닥을 디딘 채 좌우로 도는 턴 */
+  70% { transform: scale(-1, 1); }
+  78% { transform: scale(1); }
+  88% { transform: scale(1.1); }
+}
